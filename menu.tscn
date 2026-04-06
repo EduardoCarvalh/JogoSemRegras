@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://b0gntwuw1pcmp"]
+
+[ext_resource type="Script" uid="uid://dghfd4lgkbo6g" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://co88h0xjcctuw" path="res://PlayerCountHolder.gd" id="2_ouk20"]
+
+[node name="Menu" type="Node2D" unique_id=405231044]
+script = ExtResource("1_lti8b")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=456867781]
+position = Vector2(19.35643, 0)
+scale = Vector2(1.1683168, 1)
+polygon = PackedVector2Array(-100, -89, 1241, -168, 1501, 915, -115, 921)
+script = ExtResource("2_ouk20")
+
+[node name="Control" type="Control" parent="." unique_id=1001438520]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=2012431775]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 130.0
+offset_right = 810.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 53
+text = "Jogo sem Regras"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Jogadores" type="Label" parent="Control" unique_id=441496333]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 272.0
+offset_right = 430.0
+offset_bottom = 327.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "N de Jogadores"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Control/Jogadores" unique_id=278908771]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 101.0
+offset_right = 190.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 61
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ADD" type="Button" parent="Control/Jogadores" unique_id=2143422640]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 73.0
+offset_right = 185.0
+offset_bottom = 111.0
+text = "+"
+
+[node name="Neg" type="Button" parent="Control/Jogadores" unique_id=552525257]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 177.0
+offset_right = 185.0
+offset_bottom = 215.0
+text = "-"
+
+[node name="Button" type="Button" parent="." unique_id=1046106891]
+offset_left = 505.0
+offset_top = 349.0
+offset_right = 679.0
+offset_bottom = 394.0
+theme_override_font_sizes/font_size = 27
+text = "Jogar
+"
+
+[connection signal="pressed" from="Control/Jogadores/ADD" to="." method="_on_add_pressed"]
+[connection signal="pressed" from="Control/Jogadores/Neg" to="." method="_on_neg_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

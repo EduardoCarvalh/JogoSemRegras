@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dfmwed68m1g8v"]
+
+[ext_resource type="Script" uid="uid://c65otnlab7f7c" path="res://control.gd" id="1_mytll"]
+[ext_resource type="Script" uid="uid://cq3itjtcmi0b1" path="res://editor.gd" id="1_ru5jf"]
+
+[node name="Display" type="Node2D" unique_id=1188644479]
+
+[node name="Control" type="Control" parent="." unique_id=2071073968]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 24.0
+offset_bottom = 27.0
+script = ExtResource("1_mytll")
+
+[node name="TextEdit" type="TextEdit" parent="Control" unique_id=167346361]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 122.0
+offset_right = 725.0
+offset_bottom = 238.0
+context_menu_enabled = false
+emoji_menu_enabled = false
+deselect_on_focus_loss_enabled = false
+script = ExtResource("1_ru5jf")
+
+[node name="Button" type="Button" parent="Control/TextEdit" unique_id=1039622202]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 119.0
+offset_right = 325.0
+offset_bottom = 150.0
+text = "Salvar"
+
+[connection signal="pressed" from="Control/TextEdit/Button" to="Control/TextEdit" method="_on_button_pressed"]
